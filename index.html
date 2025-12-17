@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Deck - Lomba Cerdas Cermat Bulan K3</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c2461, #1e3799);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            color: #f9ca24;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 1.4rem;
+            color: #dff9fb;
+            font-weight: 500;
+        }
+        
+        .stream-deck-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .stream-deck {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        .deck-button {
+            width: 300px;
+            height: 200px;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: none;
+            outline: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .deck-button:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .deck-button:active {
+            transform: translateY(-3px);
+            transition: transform 0.1s;
+        }
+        
+        .button-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+        
+        .button-label {
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .button-desc {
+            font-size: 1rem;
+            margin-top: 10px;
+            opacity: 0.9;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        #correct-btn {
+            background: linear-gradient(145deg, #1a5c1a, #2e8b2e);
+            color: #fff;
+        }
+        
+        #correct-btn.active {
+            background: linear-gradient(145deg, #2e8b2e, #32cd32);
+            box-shadow: 0 0 30px rgba(46, 204, 113, 0.6);
+        }
+        
+        #wrong-btn {
+            background: linear-gradient(145deg, #8b1a1a, #b22222);
+            color: #fff;
+        }
+        
+        #wrong-btn.active {
+            background: linear-gradient(145deg, #b22222, #ff4444);
+            box-shadow: 0 0 30px rgba(231, 76, 60, 0.6);
+        }
+        
+        #sound-btn {
+            background: linear-gradient(145deg, #1a3a5c, #2a5a8c);
+            color: #fff;
+        }
+        
+        #sound-btn.active {
+            background: linear-gradient(145deg, #2a5a8c, #4a7aac);
+            box-shadow: 0 0 30px rgba(52, 152, 219, 0.6);
+        }
+        
+        .status-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        #correct-btn.active .status-indicator {
+            background-color: #2ecc71;
+            box-shadow: 0 0 10px #2ecc71;
+        }
+        
+        #wrong-btn.active .status-indicator {
+            background-color: #e74c3c;
+            box-shadow: 0 0 10px #e74c3c;
+        }
+        
+        #sound-btn.active .status-indicator {
+            background-color: #3498db;
+            box-shadow: 0 0 10px #3498db;
+        }
+        
+        /* Kontrol tambahan */
+        .control-panel {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .control-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+        
+        .control-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        #pause-all-btn {
+            background: linear-gradient(145deg, #6c3483, #8e44ad);
+            border-color: #9b59b6;
+        }
+        
+        #pause-all-btn.active {
+            background: linear-gradient(145deg, #8e44ad, #af7ac5);
+            box-shadow: 0 0 15px rgba(155, 89, 182, 0.6);
+        }
+        
+        .instructions {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            max-width: 800px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .instructions h3 {
+            color: #f9ca24;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        
+        .instructions p {
+            line-height: 1.6;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            padding: 20px;
+            width: 100%;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 1024px) {
+            .stream-deck {
+                gap: 25px;
+            }
+            
+            .deck-button {
+                width: 280px;
+                height: 190px;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .stream-deck {
+                flex-direction: column;
+                align-items: center;
+                gap: 25px;
+            }
+            
+            .deck-button {
+                width: 100%;
+                max-width: 400px;
+                height: 180px;
+            }
+            
+            h1 {
+                font-size: 2.4rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+                line-height: 1.3;
+            }
+            
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .deck-button {
+                height: 160px;
+            }
+            
+            .button-icon {
+                font-size: 3.2rem;
+                margin-bottom: 15px;
+            }
+            
+            .button-label {
+                font-size: 1.4rem;
+            }
+            
+            .button-desc {
+                font-size: 0.9rem;
+            }
+            
+            .control-panel {
+                gap: 10px;
+            }
+            
+            .control-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .instructions {
+                padding: 20px;
+            }
+            
+            .instructions h3 {
+                font-size: 1.3rem;
+            }
+        }
+        
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .deck-button {
+                height: 150px;
+            }
+            
+            .button-icon {
+                font-size: 2.8rem;
+                margin-bottom: 12px;
+            }
+            
+            .button-label {
+                font-size: 1.3rem;
+            }
+            
+            .control-btn {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Lomba Cerdas Cermat Bulan K3<br>PT Sindopex Perotama</h1>
+            <div class="subtitle">Aplikasi Stream Deck Kontrol</div>
+        </header>
+        
+        <div class="stream-deck-container">
+            <div class="stream-deck">
+                <button id="correct-btn" class="deck-button">
+                    <div class="status-indicator"></div>
+                    <div class="button-icon">✓</div>
+                    <div class="button-label">Jawaban Benar</div>
+                    <div class="button-desc">Tekan untuk menandai jawaban benar</div>
+                </button>
+                
+                <button id="wrong-btn" class="deck-button">
+                    <div class="status-indicator"></div>
+                    <div class="button-icon">✗</div>
+                    <div class="button-label">Jawaban Salah</div>
+                    <div class="button-desc">Tekan untuk menandai jawaban salah</div>
+                </button>
+                
+                <button id="sound-btn" class="deck-button">
+                    <div class="status-indicator"></div>
+                    <div class="button-icon">🔊</div>
+                    <div class="button-label">Backsound Soal</div>
+                    <div class="button-desc">Tekan untuk memutar/menjeda backsound</div>
+                </button>
+            </div>
+        </div>
+        
+        <div class="control-panel">
+            <button id="pause-all-btn" class="control-btn">
+                ⏸️ Pause Semua Suara
+            </button>
+            <button id="stop-all-btn" class="control-btn">
+                ⏹️ Stop Semua Suara
+            </button>
+            
+        </div>
+        
+        <div class="instructions">
+            <h3>Cara Penggunaan</h3>
+            <p>1. Gunakan tombol <strong>Jawaban Benar</strong> (hijau) untuk menandai jawaban yang benar</p>
+            <p>2. Gunakan tombol <strong>Jawaban Salah</strong> (merah) untuk menandai jawaban yang salah</p>
+            <p>3. Gunakan tombol <strong>Backsound Soal</strong> (biru) untuk mengontrol suara latar selama lomba</p>
+            <p>4. Gunakan tombol kontrol di bawah untuk <strong>pause, stop, atau lanjutkan</strong> semua suara sekaligus</p>
+            <p><strong>Fitur khusus:</strong> Suara jawaban benar/salah akan otomatis menghentikan backsound</p>
+        </div>
+        
+        <footer>
+            Aplikasi Stream Deck - Lomba Cerdas Cermat Bulan K3 PT Sindopex Perotama &copy; 2025
+        </footer>
+    </div>
+
+    <script>
+        // Elemen tombol Stream Deck
+        const correctBtn = document.getElementById('correct-btn');
+        const wrongBtn = document.getElementById('wrong-btn');
+        const soundBtn = document.getElementById('sound-btn');
+        const pauseAllBtn = document.getElementById('pause-all-btn');
+        const stopAllBtn = document.getElementById('stop-all-btn');
+        const resumeAllBtn = document.getElementById('resume-all-btn');
+        
+        // Status tombol
+        let correctBtnActive = false;
+        let wrongBtnActive = false;
+        let soundPlaying = false;
+        let isPaused = false;
+        
+        // Audio untuk backsound
+        const backgroundSound = new Audio("backsound-soal.mp3");
+        backgroundSound.loop = true;
+        backgroundSound.volume = 0.35;
+
+        // Audio efek jawaban
+        const correctSound = new Audio("benar.mp3");
+        const wrongSound = new Audio("salah.mpeg");
+        correctSound.volume = 0.35;
+        wrongSound.volume = 0.35;
+        
+        // Simpan status audio sebelum pause
+        let audioStates = {
+            backgroundSound: { playing: false, currentTime: 0 },
+            correctSound: { playing: false, currentTime: 0 },
+            wrongSound: { playing: false, currentTime: 0 }
+        };
+        
+        // Fungsi untuk mengaktifkan/menonaktifkan tombol
+        function toggleButton(button, isActive) {
+            if (isActive) {
+                button.classList.add('active');
+            } else {
+                button.classList.remove('active');
+            }
+        }
+        
+        // Fungsi untuk pause semua suara
+        function pauseAllSounds() {
+            // Simpan status saat ini
+            audioStates.backgroundSound = { 
+                playing: !backgroundSound.paused, 
+                currentTime: backgroundSound.currentTime 
+            };
+            audioStates.correctSound = { 
+                playing: !correctSound.paused, 
+                currentTime: correctSound.currentTime 
+            };
+            audioStates.wrongSound = { 
+                playing: !wrongSound.paused, 
+                currentTime: wrongSound.currentTime 
+            };
+            
+            // Pause semua suara
+            backgroundSound.pause();
+            correctSound.pause();
+            wrongSound.pause();
+            
+            isPaused = true;
+            toggleButton(pauseAllBtn, true);
+        }
+        
+        // Fungsi untuk stop semua suara
+        function stopAllSounds() {
+            backgroundSound.pause();
+            backgroundSound.currentTime = 0;
+            
+            correctSound.pause();
+            correctSound.currentTime = 0;
+            
+            wrongSound.pause();
+            wrongSound.currentTime = 0;
+            
+            soundPlaying = false;
+            toggleButton(soundBtn, false);
+            
+            isPaused = false;
+            toggleButton(pauseAllBtn, false);
+            
+            // Reset status audio
+            audioStates = {
+                backgroundSound: { playing: false, currentTime: 0 },
+                correctSound: { playing: false, currentTime: 0 },
+                wrongSound: { playing: false, currentTime: 0 }
+            };
+        }
+        
+        // Fungsi untuk resume semua suara
+        function resumeAllSounds() {
+            // Lanjutkan suara sesuai status sebelumnya
+            if (audioStates.backgroundSound.playing) {
+                backgroundSound.currentTime = audioStates.backgroundSound.currentTime;
+                backgroundSound.play();
+                soundPlaying = true;
+                toggleButton(soundBtn, true);
+            }
+            
+            if (audioStates.correctSound.playing) {
+                correctSound.currentTime = audioStates.correctSound.currentTime;
+                correctSound.play();
+                correctBtnActive = true;
+                toggleButton(correctBtn, true);
+            }
+            
+            if (audioStates.wrongSound.playing) {
+                wrongSound.currentTime = audioStates.wrongSound.currentTime;
+                wrongSound.play();
+                wrongBtnActive = true;
+                toggleButton(wrongBtn, true);
+            }
+            
+            isPaused = false;
+            toggleButton(pauseAllBtn, false);
+        }
+        
+        // Tombol jawaban benar
+        correctBtn.addEventListener('click', function() {
+            // Hentikan suara salah jika sedang diputar
+            if (wrongSound.currentTime > 0 && !wrongSound.paused) {
+                wrongSound.pause();
+                wrongSound.currentTime = 0;
+                wrongBtnActive = false;
+                toggleButton(wrongBtn, false);
+            }
+            
+            // Jika suara benar sedang diputar, pause
+            if (correctSound.currentTime > 0 && !correctSound.paused) {
+                correctSound.pause();
+                correctBtnActive = false;
+                toggleButton(correctBtn, false);
+            } else {
+                // Jika tidak, mulai mainkan
+                correctSound.currentTime = 0;
+                correctSound.play();
+                correctBtnActive = true;
+                toggleButton(correctBtn, true);
+                
+                // Hentikan backsound
+                if (soundPlaying) {
+                    backgroundSound.pause();
+                    soundPlaying = false;
+                    toggleButton(soundBtn, false);
+                }
+            }
+        });
+        
+        // Tombol jawaban salah
+        wrongBtn.addEventListener('click', function() {
+            // Hentikan suara benar jika sedang diputar
+            if (correctSound.currentTime > 0 && !correctSound.paused) {
+                correctSound.pause();
+                correctSound.currentTime = 0;
+                correctBtnActive = false;
+                toggleButton(correctBtn, false);
+            }
+            
+            // Jika suara salah sedang diputar, pause
+            if (wrongSound.currentTime > 0 && !wrongSound.paused) {
+                wrongSound.pause();
+                wrongBtnActive = false;
+                toggleButton(wrongBtn, false);
+            } else {
+                // Jika tidak, mulai mainkan
+                wrongSound.currentTime = 0;
+                wrongSound.play();
+                wrongBtnActive = true;
+                toggleButton(wrongBtn, true);
+                
+                // Hentikan backsound
+                if (soundPlaying) {
+                    backgroundSound.pause();
+                    soundPlaying = false;
+                    toggleButton(soundBtn, false);
+                }
+            }
+        });
+        
+        // Tombol backsound
+        soundBtn.addEventListener('click', function() {
+            if (soundPlaying) {
+                // Menjeda backsound
+                backgroundSound.pause();
+                soundPlaying = false;
+                toggleButton(soundBtn, false);
+            } else {
+                // Memutar backsound
+                backgroundSound.play().catch(e => {
+                    console.log("Autoplay diblokir oleh browser. Silakan tekan tombol lagi.");
+                    return;
+                });
+                
+                soundPlaying = true;
+                toggleButton(soundBtn, true);
+                
+                // Hentikan suara jawaban jika sedang diputar
+                if (correctSound.currentTime > 0 && !correctSound.paused) {
+                    correctSound.pause();
+                    correctSound.currentTime = 0;
+                    correctBtnActive = false;
+                    toggleButton(correctBtn, false);
+                }
+                
+                if (wrongSound.currentTime > 0 && !wrongSound.paused) {
+                    wrongSound.pause();
+                    wrongSound.currentTime = 0;
+                    wrongBtnActive = false;
+                    toggleButton(wrongBtn, false);
+                }
+            }
+        });
+        
+        // Tombol pause semua
+        pauseAllBtn.addEventListener('click', function() {
+            if (isPaused) {
+                resumeAllSounds();
+            } else {
+                pauseAllSounds();
+            }
+        });
+        
+        // Tombol stop semua
+        stopAllBtn.addEventListener('click', function() {
+            stopAllSounds();
+        });
+        
+        // Tombol resume semua
+        resumeAllBtn.addEventListener('click', function() {
+            resumeAllSounds();
+        });
+        
+        // Deteksi perubahan orientasi layar
+        window.addEventListener('resize', function() {
+            if (window.innerWidth < 600) {
+                document.querySelectorAll('.deck-button').forEach(btn => {
+                    btn.style.transform = 'translateY(0)';
+                });
+            }
+        });
+        
+        // Kontrol keyboard
+        document.addEventListener('keydown', function(e) {
+            // Tombol 1 untuk jawaban benar
+            if (e.key === '1') {
+                correctBtn.click();
+            }
+            // Tombol 2 untuk jawaban salah
+            else if (e.key === '2') {
+                wrongBtn.click();
+            }
+            // Tombol 3 untuk backsound
+            else if (e.key === '3') {
+                soundBtn.click();
+            }
+            // Tombol P untuk pause semua
+            else if (e.key === 'p' || e.key === 'P') {
+                pauseAllBtn.click();
+            }
+            // Tombol S untuk stop semua
+            else if (e.key === 's' || e.key === 'S') {
+                stopAllBtn.click();
+            }
+            // Tombol R untuk resume semua
+            else if (e.key === 'r' || e.key === 'R') {
+                resumeAllBtn.click();
+            }
+        });
+        
+        // Tambahkan event listener untuk audio selesai
+        correctSound.addEventListener('ended', function() {
+            correctBtnActive = false;
+            toggleButton(correctBtn, false);
+        });
+        
+        wrongSound.addEventListener('ended', function() {
+            wrongBtnActive = false;
+            toggleButton(wrongBtn, false);
+        });
+    </script>
+</body>
+</html>
