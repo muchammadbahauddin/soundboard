@@ -63,7 +63,7 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 30px;
-            max-width: 900px;
+            max-width: 1200px;
             width: 100%;
         }
         
@@ -125,7 +125,7 @@
         }
         
         #wrong-btn {
-            background: linear-gradient(145deg, #8b1a1a, #b22222);
+            background: linear-gradient(145deg, #b51313, #b22222);
             color: #fff;
         }
         
@@ -160,13 +160,93 @@
         }
         
         #wrong-btn.active .status-indicator {
-            background-color: #e74c3c;
-            box-shadow: 0 0 10px #e74c3c;
+            background-color: #ff1900;
+            box-shadow: 0 0 10px #ff1900;
         }
         
         #sound-btn.active .status-indicator {
             background-color: #3498db;
             box-shadow: 0 0 10px #3498db;
+        }
+        
+        /* Panel Timer */
+        .timer-panel {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .timer-display {
+            font-size: 5rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            color: #f9ca24;
+            text-shadow: 0 0 20px rgba(249, 202, 36, 0.5);
+            margin: 15px 0;
+            transition: all 0.3s;
+        }
+        
+        .timer-display.warning {
+            color: #ff6b6b;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .timer-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            min-width: 120px;
+        }
+        
+        .timer-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+        
+        .timer-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        #start-timer-btn {
+            background: linear-gradient(145deg, #27ae60, #2ecc71);
+            border-color: #2ecc71;
+        }
+        
+        #stop-timer-btn {
+            background: linear-gradient(145deg, #ef1800, #ff1900);
+            border-color: #e74c3c;
+        }
+        
+        #reset-timer-btn {
+            background: linear-gradient(145deg, #0092f4, #001c2f);
+            border-color: #3498db;
         }
         
         /* Kontrol tambahan */
@@ -200,7 +280,7 @@
         }
         
         #pause-all-btn {
-            background: linear-gradient(145deg, #6c3483, #8e44ad);
+            background: linear-gradient(145deg, #6c3483, #1a1675);
             border-color: #9b59b6;
         }
         
@@ -252,6 +332,10 @@
                 width: 280px;
                 height: 190px;
             }
+            
+            .timer-display {
+                font-size: 4.5rem;
+            }
         }
         
         @media (max-width: 900px) {
@@ -273,6 +357,10 @@
             
             .subtitle {
                 font-size: 1.2rem;
+            }
+            
+            .timer-display {
+                font-size: 4rem;
             }
         }
         
@@ -305,6 +393,16 @@
             
             .button-desc {
                 font-size: 0.9rem;
+            }
+            
+            .timer-display {
+                font-size: 3.5rem;
+            }
+            
+            .timer-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+                min-width: 100px;
             }
             
             .control-panel {
@@ -347,6 +445,20 @@
                 font-size: 1.3rem;
             }
             
+            .timer-display {
+                font-size: 3rem;
+            }
+            
+            .timer-btn {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+                min-width: 90px;
+            }
+            
+            .timer-controls {
+                gap: 10px;
+            }
+            
             .control-btn {
                 padding: 8px 15px;
                 font-size: 0.85rem;
@@ -358,7 +470,7 @@
     <div class="container">
         <header>
             <h1>Lomba Cerdas Cermat Bulan K3<br>PT Sindopex Perotama</h1>
-            <div class="subtitle">Aplikasi Stream Deck Kontrol</div>
+            <div class="subtitle">Aplikasi Stream Deck Kontrol dengan Timer</div>
         </header>
         
         <div class="stream-deck-container">
@@ -386,6 +498,17 @@
             </div>
         </div>
         
+        <!-- Panel Timer -->
+        <div class="timer-panel">
+            <h3>Timer Waktu Jawaban: 1 Menit</h3>
+            <div id="timer-display" class="timer-display">01:00</div>
+            <div class="timer-controls">
+                <button id="start-timer-btn" class="timer-btn">▶ Mulai</button>
+                <button id="stop-timer-btn" class="timer-btn">⏸ Jeda</button>
+                <button id="reset-timer-btn" class="timer-btn">↺ Reset</button>
+            </div>
+        </div>
+        
         <div class="control-panel">
             <button id="pause-all-btn" class="control-btn">
                 ⏸️ Pause Semua Suara
@@ -393,7 +516,6 @@
             <button id="stop-all-btn" class="control-btn">
                 ⏹️ Stop Semua Suara
             </button>
-            
         </div>
         
         <div class="instructions">
@@ -401,12 +523,13 @@
             <p>1. Gunakan tombol <strong>Jawaban Benar</strong> (hijau) untuk menandai jawaban yang benar</p>
             <p>2. Gunakan tombol <strong>Jawaban Salah</strong> (merah) untuk menandai jawaban yang salah</p>
             <p>3. Gunakan tombol <strong>Backsound Soal</strong> (biru) untuk mengontrol suara latar selama lomba</p>
-            <p>4. Gunakan tombol kontrol di bawah untuk <strong>pause, stop, atau lanjutkan</strong> semua suara sekaligus</p>
-            <p><strong>Fitur khusus:</strong> Suara jawaban benar/salah akan otomatis menghentikan backsound</p>
+            <p>4. Gunakan tombol kontrol di panel timer untuk mengatur waktu jawaban peserta (1 menit)</p>
+            <p>5. Gunakan tombol kontrol di bawah untuk <strong>pause, stop, atau lanjutkan</strong> semua suara sekaligus</p>
+            <p><strong>Fitur khusus:</strong> Timer akan berbunyi alarm saat waktu habis dan otomatis menghentikan semua suara</p>
         </div>
         
         <footer>
-            Aplikasi Stream Deck - Lomba Cerdas Cermat Bulan K3 PT Sindopex Perotama &copy; 2025
+            Aplikasi Stream Deck dengan Timer - Lomba Cerdas Cermat Bulan K3 PT Sindopex Perotama &copy; 2026
         </footer>
     </div>
 
@@ -417,7 +540,18 @@
         const soundBtn = document.getElementById('sound-btn');
         const pauseAllBtn = document.getElementById('pause-all-btn');
         const stopAllBtn = document.getElementById('stop-all-btn');
-        const resumeAllBtn = document.getElementById('resume-all-btn');
+        
+        // Elemen timer
+        const timerDisplay = document.getElementById('timer-display');
+        const startTimerBtn = document.getElementById('start-timer-btn');
+        const stopTimerBtn = document.getElementById('stop-timer-btn');
+        const resetTimerBtn = document.getElementById('reset-timer-btn');
+        
+        // Variabel timer
+        let timerInterval;
+        let timeLeft = 60; // 1 menit = 60 detik
+        let isTimerRunning = false;
+        let isTimerFinished = false;
         
         // Status tombol
         let correctBtnActive = false;
@@ -433,14 +567,18 @@
         // Audio efek jawaban
         const correctSound = new Audio("benar.mp3");
         const wrongSound = new Audio("salah.mpeg");
+        const timeUpSound = new Audio("timer_fiks.mp3"); // Alarm waktu habis
+        
         correctSound.volume = 0.35;
         wrongSound.volume = 0.35;
+        timeUpSound.volume = 0.8; // Volume lebih tinggi untuk alarm
         
         // Simpan status audio sebelum pause
         let audioStates = {
             backgroundSound: { playing: false, currentTime: 0 },
             correctSound: { playing: false, currentTime: 0 },
-            wrongSound: { playing: false, currentTime: 0 }
+            wrongSound: { playing: false, currentTime: 0 },
+            timeUpSound: { playing: false, currentTime: 0 }
         };
         
         // Fungsi untuk mengaktifkan/menonaktifkan tombol
@@ -450,6 +588,105 @@
             } else {
                 button.classList.remove('active');
             }
+        }
+        
+        // Fungsi untuk format waktu (MM:SS)
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+        
+        // Fungsi untuk update tampilan timer
+        function updateTimerDisplay() {
+            timerDisplay.textContent = formatTime(timeLeft);
+            
+            // Efek visual saat waktu hampir habis
+            if (timeLeft <= 10 && timeLeft > 0) {
+                timerDisplay.classList.add('warning');
+                
+                // Kedipan cepat saat 5 detik terakhir
+                if (timeLeft <= 5) {
+                    timerDisplay.style.animationDuration = '0.5s';
+                }
+            } else {
+                timerDisplay.classList.remove('warning');
+            }
+        }
+        
+        // Fungsi untuk memulai timer
+        function startTimer() {
+            if (isTimerRunning) return;
+            
+            isTimerRunning = true;
+            isTimerFinished = false;
+            startTimerBtn.textContent = "▶ Berjalan...";
+            
+            // Hentikan semua suara lain saat timer mulai
+            backgroundSound.pause();
+            correctSound.pause();
+            wrongSound.pause();
+            soundPlaying = false;
+            toggleButton(soundBtn, false);
+            
+            // Reset semua status audio
+            audioStates = {
+                backgroundSound: { playing: false, currentTime: 0 },
+                correctSound: { playing: false, currentTime: 0 },
+                wrongSound: { playing: false, currentTime: 0 },
+                timeUpSound: { playing: false, currentTime: 0 }
+            };
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                
+                if (timeLeft <= 0) {
+                    finishTimer();
+                }
+            }, 1000);
+        }
+        
+        // Fungsi untuk menghentikan timer
+        function stopTimer() {
+            if (!isTimerRunning) return;
+            
+            isTimerRunning = false;
+            clearInterval(timerInterval);
+            startTimerBtn.textContent = "▶ Lanjutkan";
+        }
+        
+        // Fungsi untuk mereset timer
+        function resetTimer() {
+            stopTimer();
+            timeLeft = 60;
+            isTimerFinished = false;
+            updateTimerDisplay();
+            startTimerBtn.textContent = "▶ Mulai";
+            timerDisplay.classList.remove('warning');
+            timerDisplay.style.animationDuration = '1s';
+        }
+        
+        // Fungsi saat timer selesai
+        function finishTimer() {
+            stopTimer();
+            isTimerFinished = true;
+            
+            // Hentikan semua suara lainnya
+            backgroundSound.pause();
+            correctSound.pause();
+            wrongSound.pause();
+            
+            // Mainkan suara alarm waktu habis
+            timeUpSound.currentTime = 0;
+            timeUpSound.play();
+            
+            // Tampilkan efek visual
+            timerDisplay.textContent = "00:00";
+            timerDisplay.classList.add('warning');
+            
+            // Update status
+            startTimerBtn.textContent = "▶ Mulai";
         }
         
         // Fungsi untuk pause semua suara
@@ -467,11 +704,21 @@
                 playing: !wrongSound.paused, 
                 currentTime: wrongSound.currentTime 
             };
+            audioStates.timeUpSound = { 
+                playing: !timeUpSound.paused, 
+                currentTime: timeUpSound.currentTime 
+            };
             
             // Pause semua suara
             backgroundSound.pause();
             correctSound.pause();
             wrongSound.pause();
+            timeUpSound.pause();
+            
+            // Jeda timer jika sedang berjalan
+            if (isTimerRunning) {
+                stopTimer();
+            }
             
             isPaused = true;
             toggleButton(pauseAllBtn, true);
@@ -488,6 +735,9 @@
             wrongSound.pause();
             wrongSound.currentTime = 0;
             
+            timeUpSound.pause();
+            timeUpSound.currentTime = 0;
+            
             soundPlaying = false;
             toggleButton(soundBtn, false);
             
@@ -498,7 +748,8 @@
             audioStates = {
                 backgroundSound: { playing: false, currentTime: 0 },
                 correctSound: { playing: false, currentTime: 0 },
-                wrongSound: { playing: false, currentTime: 0 }
+                wrongSound: { playing: false, currentTime: 0 },
+                timeUpSound: { playing: false, currentTime: 0 }
             };
         }
         
@@ -526,12 +777,28 @@
                 toggleButton(wrongBtn, true);
             }
             
+            if (audioStates.timeUpSound.playing) {
+                timeUpSound.currentTime = audioStates.timeUpSound.currentTime;
+                timeUpSound.play();
+            }
+            
+            // Lanjutkan timer jika sebelumnya sedang berjalan
+            if (!isTimerRunning && audioStates.timeUpSound.playing) {
+                startTimer();
+            }
+            
             isPaused = false;
             toggleButton(pauseAllBtn, false);
         }
         
         // Tombol jawaban benar
         correctBtn.addEventListener('click', function() {
+            // Hentikan timer jika sedang berjalan
+            if (isTimerRunning) {
+                stopTimer();
+                resetTimer();
+            }
+            
             // Hentikan suara salah jika sedang diputar
             if (wrongSound.currentTime > 0 && !wrongSound.paused) {
                 wrongSound.pause();
@@ -539,6 +806,10 @@
                 wrongBtnActive = false;
                 toggleButton(wrongBtn, false);
             }
+            
+            // Hentikan suara waktu habis
+            timeUpSound.pause();
+            timeUpSound.currentTime = 0;
             
             // Jika suara benar sedang diputar, pause
             if (correctSound.currentTime > 0 && !correctSound.paused) {
@@ -563,6 +834,12 @@
         
         // Tombol jawaban salah
         wrongBtn.addEventListener('click', function() {
+            // Hentikan timer jika sedang berjalan
+            if (isTimerRunning) {
+                stopTimer();
+                resetTimer();
+            }
+            
             // Hentikan suara benar jika sedang diputar
             if (correctSound.currentTime > 0 && !correctSound.paused) {
                 correctSound.pause();
@@ -570,6 +847,10 @@
                 correctBtnActive = false;
                 toggleButton(correctBtn, false);
             }
+            
+            // Hentikan suara waktu habis
+            timeUpSound.pause();
+            timeUpSound.currentTime = 0;
             
             // Jika suara salah sedang diputar, pause
             if (wrongSound.currentTime > 0 && !wrongSound.paused) {
@@ -594,6 +875,16 @@
         
         // Tombol backsound
         soundBtn.addEventListener('click', function() {
+            // Hentikan timer jika sedang berjalan
+            if (isTimerRunning) {
+                stopTimer();
+                resetTimer();
+            }
+            
+            // Hentikan suara waktu habis
+            timeUpSound.pause();
+            timeUpSound.currentTime = 0;
+            
             if (soundPlaying) {
                 // Menjeda backsound
                 backgroundSound.pause();
@@ -626,6 +917,28 @@
             }
         });
         
+        // Tombol start timer
+        startTimerBtn.addEventListener('click', function() {
+            if (isTimerRunning) {
+                stopTimer();
+            } else if (isTimerFinished) {
+                resetTimer();
+                startTimer();
+            } else {
+                startTimer();
+            }
+        });
+        
+        // Tombol stop timer
+        stopTimerBtn.addEventListener('click', function() {
+            stopTimer();
+        });
+        
+        // Tombol reset timer
+        resetTimerBtn.addEventListener('click', function() {
+            resetTimer();
+        });
+        
         // Tombol pause semua
         pauseAllBtn.addEventListener('click', function() {
             if (isPaused) {
@@ -638,20 +951,7 @@
         // Tombol stop semua
         stopAllBtn.addEventListener('click', function() {
             stopAllSounds();
-        });
-        
-        // Tombol resume semua
-        resumeAllBtn.addEventListener('click', function() {
-            resumeAllSounds();
-        });
-        
-        // Deteksi perubahan orientasi layar
-        window.addEventListener('resize', function() {
-            if (window.innerWidth < 600) {
-                document.querySelectorAll('.deck-button').forEach(btn => {
-                    btn.style.transform = 'translateY(0)';
-                });
-            }
+            resetTimer();
         });
         
         // Kontrol keyboard
@@ -668,6 +968,18 @@
             else if (e.key === '3') {
                 soundBtn.click();
             }
+            // Tombol 4 untuk start timer
+            else if (e.key === '4') {
+                startTimerBtn.click();
+            }
+            // Tombol 5 untuk stop timer
+            else if (e.key === '5') {
+                stopTimerBtn.click();
+            }
+            // Tombol 6 untuk reset timer
+            else if (e.key === '6') {
+                resetTimerBtn.click();
+            }
             // Tombol P untuk pause semua
             else if (e.key === 'p' || e.key === 'P') {
                 pauseAllBtn.click();
@@ -676,9 +988,18 @@
             else if (e.key === 's' || e.key === 'S') {
                 stopAllBtn.click();
             }
-            // Tombol R untuk resume semua
+            // Tombol Spasi untuk start/stop timer
+            else if (e.key === ' ') {
+                e.preventDefault();
+                if (isTimerRunning) {
+                    stopTimer();
+                } else {
+                    startTimer();
+                }
+            }
+            // Tombol R untuk reset timer
             else if (e.key === 'r' || e.key === 'R') {
-                resumeAllBtn.click();
+                resetTimer();
             }
         });
         
@@ -691,6 +1012,22 @@
         wrongSound.addEventListener('ended', function() {
             wrongBtnActive = false;
             toggleButton(wrongBtn, false);
+        });
+        
+        timeUpSound.addEventListener('ended', function() {
+            // Tidak ada yang perlu diubah di sini
+        });
+        
+        // Inisialisasi tampilan timer
+        updateTimerDisplay();
+        
+        // Deteksi perubahan orientasi layar
+        window.addEventListener('resize', function() {
+            if (window.innerWidth < 600) {
+                document.querySelectorAll('.deck-button').forEach(btn => {
+                    btn.style.transform = 'translateY(0)';
+                });
+            }
         });
     </script>
 </body>
